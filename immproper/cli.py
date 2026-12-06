@@ -1,5 +1,5 @@
-import sys
 import argparse
+import sys
 
 parser = argparse.ArgumentParser("immproper")
 parser.add_argument("--seq")
