@@ -10,13 +10,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from __future__ import (absolute_import,)
-
-import os
 import logging
+import os
 import re
 
-from setuptools import setup, find_packages
+from setuptools import find_packages, setup
+
+logger = logging.getLogger(__name__)
 
 readme_dir = os.path.dirname(__file__)
 readme_path = os.path.join(readme_dir, 'README.md')
@@ -24,8 +24,8 @@ readme_path = os.path.join(readme_dir, 'README.md')
 try:
     with open(readme_path, 'r') as f:
         readme_markdown = f.read()
-except:
-    logging.warning("Failed to load %s" % readme_path)
+except OSError:
+    logger.warning("Failed to load %s", readme_path)
     readme_markdown = ""
 
 
@@ -58,6 +58,9 @@ if __name__ == '__main__':
         ],
         install_requires=[
         ],
+        extras_require={
+            'dev': ['pytest', 'ruff', 'ty>=1.1,<2'],
+        },
         long_description=readme_markdown,
         long_description_content_type='text/markdown',
         packages=find_packages(),
